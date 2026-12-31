@@ -17,12 +17,12 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: hhftechnology/hhf-image-factory
-          ref: 'f1067c9b33f47ccc3414ee5f5bdb9af072b7f871'
+          ref: '7ea950240985ed6686a4a9601115ce938794fc86'
           persist-credentials: false
           path: factory-verifier
       - name: Verify exact centrally reviewed Ash README diff
         env:
-          FACTORY_VERIFIER_SHA: 'f1067c9b33f47ccc3414ee5f5bdb9af072b7f871'
+          FACTORY_VERIFIER_SHA: '7ea950240985ed6686a4a9601115ce938794fc86'
           GITHUB_TOKEN: ${{ github.token }}
         working-directory: factory-verifier
         run: python3 -I -B scripts/ash-docs-proof.py
