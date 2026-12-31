@@ -8,13 +8,13 @@ Scratch\-based minimal BusyBox ash shell utility derived from an exact official 
 **Source recipe only. No published HHF image is claimed by this documentation.**
 
 Test results below apply only to the reviewed recipe commit, not to a later build or release.
-Reviewed recipe: [`663e0c7fa48fba8605ae1ce3294c286a0ff90602`](https://github.com/hhftechnology/hhf-image-ash/tree/663e0c7fa48fba8605ae1ce3294c286a0ff90602).
+Reviewed recipe: [`da7a76462a2f7d0e2417d03036e634905f089e6d`](https://github.com/hhftechnology/hhf-image-ash/tree/da7a76462a2f7d0e2417d03036e634905f089e6d).
 
 ## Provenance and license
 
-- Official source: <https://github.com/alpinelinux/docker-alpine>
+- Upstream source repository: <https://github.com/alpinelinux/docker-alpine>
 - Source revision: `147b9428e1d7883705f06daa898840309583b54e`
-- Source digest: `sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`
+- Base image OCI digest: `sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`
 - Build foundation: official\-base\-derived
 - License and redistribution: HHF independently authored recipe; publication license selection pending\. BusyBox 1\.38\.0\-r9 GPL\-2\.0\-only, musl 1\.2\.6\-r7 MIT; exact installed versions verified from official OCI image\. BusyBox exact GPLv2 Alpine corresponding source, patches, build scripts/config and musl MIT notices required\. Known BusyBox vulnerability remains an independent hold; scratch image package metadata may be incomplete, so absence of scanner findings never clears this requirement\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,19 +27,27 @@ Reviewed recipe: [`663e0c7fa48fba8605ae1ce3294c286a0ff90602`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-ash-reviewed da7a76462a2f7d0e2417d03036e634905f089e6d
+```
 
 **default:**
 
 ```sh
-docker build -f Dockerfile -t hhf-local/ash:candidate .
-sh tests/smoke.sh hhf-local/ash:candidate
+(
+  cd ../hhf-image-ash-reviewed
+  docker build -f Dockerfile -t hhf-local/ash:candidate .
+  sh tests/smoke.sh hhf-local/ash:candidate
+)
 ```
 
 ## Verification evidence
 
-- **PASS** — Staged native AMD64 runtime smoke: Exact staged Dockerfile and smoke script passed locally on Linux AMD64: rootless UID:GID 1000:1000, ash command execution, no apk or bash, read\-only root rejection and writable /tmp\. Hosted acceptance pending\.
-- **PENDING** — Hosted native runtime and exact\-image security scan: No current hosted receipt yet; image publication remains held on licensing, native proof, strict scans, signing and registry gates\.
+- **PASS** — [Hosted exact native runtime smoke](https://github.com/hhftechnology/hhf-image-ash/actions/runs/52935412453): Exact recipe da7a76462a2f7d0e2417d03036e634905f089e6d, 31 December 2026; Both native runs verified BusyBox ash, UID/GID 1000:1000, read\-only filesystem denial, writable temporary directory, no apk/bash\.
+- **HOLD** — [Exact\-image security gate](https://github.com/hhftechnology/hhf-image-ash/actions/runs/52935412453): Exact recipe da7a76462a2f7d0e2417d03036e634905f089e6d, 31 December 2026; Both exact\-image scans failed 4 High/1 Medium each: CVE\-2026\-157324, \-38753, \-38754, \-38755\. Scratch SBOM identified one BusyBox binary 1\.38\.0 with no package revision/musl; official Alpine fixes for three require exact evidence, but \-157324 unresolved\. No suppression\.
+- **HOLD** — Source and release gate: No source archive checksum or independent source build is asserted; base OCI digest and exact source revision are provenance references\. Corresponding source, recipe licensing, notices and all publication gates remain unverified\.
 
 ## Runtime interface
 
